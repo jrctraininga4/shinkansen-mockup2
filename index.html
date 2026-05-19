@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新幹線での旅提案 - 最高の体験をお届け</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root{
+            --accent-500: #fb923c; /* orange */
+            --accent-600: #ea580c;
+            --muted-700: #4b5563;
+            --card-bg: rgba(255,255,255,0.85);
+            --glass-border: rgba(255,255,255,0.6);
+            --shadow-strong: 0 18px 40px rgba(14,21,47,0.12);
+        }
+
+        /* Use standard UI fonts */
+        body, button, input, select, textarea {
+            font-family: 'Noto Sans JP', system-ui, -apple-system, 'Segoe UI', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+            letter-spacing: 0.01em;
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, h4, h5, .font-bold, .font-black {
+            font-family: 'Inter', 'Noto Sans JP', system-ui, -apple-system, 'Segoe UI', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+            letter-spacing: 0.005em;
+        }
+        /* フェードイン・フェードアウトアニメーション */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .step-container.fade-out {
+            animation: fadeOut 0.4s ease-in forwards;
+        }
+
+        /* JS実行前の初期フラッシュを防ぐために隠すクラス */
+        .js-hide { visibility: hidden; }
+
+        /* ボタンのクリック感アニメーション */
+        @keyframes buttonPress {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(0.95);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .hobby-button {
+            transition: all 0.42s cubic-bezier(.2,.8,.2,1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hobby-button:active {
+            animation: buttonPress 0.3s ease-out;
+            box-shadow: 0 2px 8px rgba(234,88,12,0.18);
+        }
+
+        .hobby-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(234,88,12,0.18);
+        }
+
+        .site-logo {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 60;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            border: none;
+            background: transparent;
+            box-shadow: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.2s ease;
+        }
+
+        .site-logo:hover {
+            transform: translateY(-1px);
+        }
+
+        .site-logo:active {
+            transform: translateY(0);
+        }
+
+        .site-logo:focus-visible {
+            outline: 3px solid rgba(249, 115, 22, 0.35);
+            outline-offset: 2px;
+        }
+
+        .site-logo img {
+            display: block;
+            width: 64px;
+            height: auto;
+            opacity: 1;
+            filter: none;
+            border-radius: 6px;
+        }
+
+        /* Compact fixed header inside the phone-frame */
+        .site-header {
+            position: absolute;
+            left: 14px;
+            right: 14px;
+            top: 12px;
+            z-index: 70;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 6px 10px;
+            background: rgba(255,255,255,0.6);
+            backdrop-filter: blur(6px) saturate(120%);
+            border-radius: 12px;
+            border: 1px solid rgba(14,21,47,0.04);
+            box-shadow: 0 6px 20px rgba(14,21,47,0.08);
+        }
+
+        .site-header .header-logo img {
+            width: 44px;
+            height: auto;
+            display: block;
+        }
+
+        .site-header .site-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1f2937;
+            text-align: center;
+        }
+
+        .site-header .header-cta {
+            background: linear-gradient(135deg, var(--accent-500) 0%, var(--accent-600) 100%);
+            padding: 6px 10px;
+            font-size: 13px;
+        }
+
+        /* プレースホルダー画像スタイル */
+        .placeholder-image {
+            background: linear-gradient(135deg, var(--accent-500) 0%, var(--accent-600) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        /* オーバーレイエフェクト */
+        .button-ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+            transform: scale(0);
+            animation: ripple 0.6s ease-out;
+            pointer-events: none;
+        }
+
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* ステップの表示・非表示（軽量トランジション：opacity/transformのみ使用） */
+        .step {
+            display: none;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 420ms cubic-bezier(.16,.84,.24,1), transform 420ms cubic-bezier(.16,.84,.24,1);
+            will-change: opacity, transform;
+        }
+
+        .step.active {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 退出アニメーションは active を残したまま opacity と transform を切り替える（display は維持） */
+        .step.active.is-exiting {
+            opacity: 0;
+            transform: translateY(-8px);
+            pointer-events: none;
+        }
+
+        /* スムーズなスクロール */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* プライマリボタン */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-500) 0%, var(--accent-600) 100%);
+            transition: all 0.42s cubic-bezier(.2,.8,.2,1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 28px rgba(234,88,12,0.16);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(234, 88, 12, 0.28);
+        }
+
+        .btn-primary:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        /* セカンダリボタン */
+        .btn-secondary {
+            background: white;
+            border: 2px solid #e5e7eb;
+            color: #374151;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: #ea580c;
+            color: #ea580c;
+            background: #f9fafb;
+        }
+
+        /* テキストアニメーション */
+        .text-animate {
+            animation: fadeIn 0.8s ease-out 0.2s both;
+        }
+
+        /* 背景パターン */
+        .bg-pattern {
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(251, 146, 60, 0.16) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(234, 88, 12, 0.14) 0%, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        .related-carousel {
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: 82%;
+            gap: 12px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 4px;
+        }
+
+        .related-carousel > * {
+            scroll-snap-align: start;
+        }
+
+        /* Card system */
+        .surface-card {
+            background: linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(255,250,245,0.96) 100%);
+            border: 2px solid rgba(249,115,22,0.16);
+            border-radius: 22px;
+            box-shadow:
+                0 18px 42px rgba(14,21,47,0.14),
+                0 2px 0 rgba(255,255,255,0.9) inset;
+            overflow: hidden;
+            transform: translateY(0);
+            transition: transform 0.42s cubic-bezier(.16,.84,.24,1), box-shadow 0.42s cubic-bezier(.16,.84,.24,1), border-color 0.42s ease;
+            will-change: transform;
+        }
+
+        .surface-card:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow:
+                0 24px 56px rgba(14,21,47,0.18),
+                0 8px 18px rgba(249,115,22,0.10);
+            border-color: rgba(249,115,22,0.30);
+        }
+
+        .surface-card-hero {
+            box-shadow:
+                0 22px 54px rgba(14,21,47,0.18),
+                0 0 0 1px rgba(255,255,255,0.8) inset;
+        }
+
+        .surface-card-hero:hover {
+            transform: translateY(0);
+            box-shadow:
+                0 22px 54px rgba(14,21,47,0.18),
+                0 0 0 1px rgba(255,255,255,0.8) inset;
+            border-color: rgba(249,115,22,0.16);
+        }
+
+        .surface-card-media {
+            background: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0));
+        }
+
+        .surface-card-body {
+            background: rgba(255,255,255,0.99);
+            border-top: 1px solid rgba(14,21,47,0.06);
+        }
+
+        .package-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            max-height: 280px;
+            overflow-y: auto;
+            padding-right: 2px;
+        }
+
+        .package-gallery-card {
+            background: rgba(255,255,255,0.96);
+            border: 1px solid rgba(249,115,22,0.14);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 8px 18px rgba(14,21,47,0.08);
+        }
+
+        .package-gallery-card img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            background: #f3f4f6;
+        }
+
+        .package-gallery-card .package-title {
+            padding: 8px 8px 10px;
+            font-size: 12px;
+            line-height: 1.45;
+            color: #1f2937;
+            font-weight: 700;
+        }
+
+        /* 解説トグルボタンと説明領域 */
+        .desc-button {
+            position: absolute;
+            left: 8px;
+            top: -6px;
+            z-index: 30;
+            background: rgba(255,255,255,0.95);
+            border: 1px solid var(--accent-600);
+            color: var(--accent-600);
+            padding: 6px 8px;
+            font-size: 12px;
+            border-radius: 8px;
+            box-shadow: 0 6px 14px rgba(14,21,47,0.06);
+            cursor: pointer;
+            transition: transform 180ms ease;
+        }
+
+        .desc-button:hover { transform: translateY(-2px); }
+
+        .takayama-desc {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(-6px);
+            transition: max-height 420ms cubic-bezier(.16,.84,.24,1), opacity 360ms ease, transform 360ms ease;
+        }
+
+        .takayama-desc.open {
+            max-height: 400px;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Phone frame to make the site look like a polished mobile preview */
+        /* Phone frame to make the site look like a polished mobile preview */
+        .phone-frame {
+            background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.72));
+            border-radius: 22px;
+            padding: 56px 18px 18px;
+            box-shadow: var(--shadow-strong);
+            border: 1px solid rgba(14,21,47,0.04);
+        }
+
+
+        /* Hobby buttons: white for better readability */
+        .hobby-button {
+            background: linear-gradient(180deg, rgba(255,255,255,0.88), rgba(255,255,255,0.76));
+            border: 1px solid rgba(14,21,47,0.08);
+            box-shadow: 0 8px 18px rgba(234,88,12,0.12);
+            color: #1f2937;
+        }
+
+        /* Site header styles */
+        .site-header {
+                position: absolute;
+                left: 12px;
+                right: 12px;
+                top: 10px;
+                z-index: 70;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                padding: 10px 14px; /* larger header */
+                background: rgba(255,255,255,0.7);
+                backdrop-filter: blur(6px) saturate(120%);
+                border-radius: 14px;
+                border: 1px solid rgba(14,21,47,0.04);
+                box-shadow: 0 8px 26px rgba(14,21,47,0.09);
+            }
+
+            .site-header .header-logo img {
+                width: 52px;
+                height: auto;
+                display: block;
+            }
+
+            .site-header .site-name {
+                font-size: 22px;
+                font-weight: 700;
+                color: #111827;
+                text-align: center;
+            }
+
+            .site-header .header-cta {
+                background: linear-gradient(135deg, var(--accent-500) 0%, var(--accent-600) 100%);
+                padding: 8px 12px;
+                font-size: 14px;
+            }
+
+        .hobby-button > span:first-child {
+            color: #1f2937;
+        }
+
+        .hobby-button > span:nth-child(2) {
+            color: #1f2937;
+        }
+
+        .hobby-button > span:last-child {
+            color: #6b7280;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800 font-sans bg-pattern">
+    <!-- メインコンテナ -->
+    <div class="w-full min-h-screen flex items-center justify-center bg-gradient-to-b from-white to-gray-50">
+        <div class="relative w-full max-w-sm mx-auto px-4 phone-frame">
+            <header class="site-header">
+                <a class="header-logo" href="https://jr-central.co.jp/" target="_blank" rel="noopener noreferrer" aria-label="JR東海のサイトへ">
+                    <img src="JR_Central_logo.svg.png" alt="JR東海">
+                </a>
+                <div class="header-title">
+                    <a id="siteHomeBtn" href="#" class="site-name">JR東海施策検討</a>
+                </div>
+                <a id="headerCta" href="https://recommend.jr-central.co.jp/#sec-area" target="_blank" rel="noopener noreferrer" class="btn-primary header-cta text-white py-2 px-3 rounded-lg text-sm">一覧を見る</a>
+            </header>
+
+            <!-- ステップ1：クイズ正解発表画面 -->
+            <div id="step1" class="step active step-container pb-12 js-hide">
+                <div class="flex-1 flex flex-col justify-between">
+                    <!-- メインコンテンツ -->
+                    <div class="flex-1 flex flex-col justify-center space-y-8 pt-8">
+                        <!-- タイトル -->
+                        <div class="text-center relative">
+                            <button id="showDescBtn" class="desc-button" aria-controls="takayamaDesc" aria-expanded="false">解説はこちら</button>
+                            <h1 class="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-amber-600 mb-4 text-animate">
+                                正解は
+                            </h1>
+                            <p class="text-5xl font-black text-orange-700 text-animate" style="animation-delay: 0.3s;">
+                                飛騨高山
+                            </p>
+                            <p class="text-3xl font-bold mt-4 text-gray-700 text-animate" style="animation-delay: 0.4s;">
+                                でした！
+                            </p>
+                            <div id="takayamaDesc" class="takayama-desc mt-4 px-4">
+                                <p class="text-base text-gray-600 leading-relaxed">飛騨高山は北アルプスの麓に広がる歴史ある城下町です。古い町並みや朝市、伝統工芸が残り、飛騨牛などの郷土料理や温泉も楽しめます。名古屋方面からのアクセスも良く、自然と文化の両方を味わえる観光地です。</p>
+                            </div>
+                        </div>
+
+                        <!-- 正解画像（ローカルに置いた takayama.png を使用） -->
+                        <div class="surface-card surface-card-hero">
+                            <img id="answerImage" src="takayama.png" alt="飛騨高山の風景" class="w-full h-64 object-cover">
+                        </div>
+
+                        <!-- ガイドテキスト -->
+                        <div class="text-center space-y-4">
+                            <p class="text-lg text-gray-700 font-medium">
+                                あなたの趣味を選んで、<br>
+                                <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-amber-600 font-bold">
+                                    おすすめの旅を見つけよう！
+                                </span>
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <!-- ボタン -->
+                    <div class="pt-8">
+                        <button id="nextBtn1" class="w-full btn-primary text-white py-4 px-6 rounded-xl font-bold text-lg shadow-lg hover:shadow-xl transition-all">
+                            次へ進む
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ステップ2：趣味選択画面 -->
+            <div id="step2" class="step step-container pb-12">
+                <div class="flex-1 flex flex-col justify-between">
+                    <!-- ヘッダー -->
+                    <div class="pt-8 pb-6">
+                        <button id="backToStep1Btn" class="btn-secondary py-2 px-4 rounded-lg font-semibold text-sm mb-4">
+                            ← 戻る
+                        </button>
+                        <h2 class="text-3xl font-bold text-center">
+                            あなたの趣味は？
+                        </h2>
+                        <p class="text-center text-gray-500 mt-2">好きなジャンルを選んでください</p>
+                    </div>
+
+                    <!-- メインコンテンツ -->
+                    <div class="flex-1 flex flex-col justify-center space-y-4">
+                        <!-- ホビーボタン（ゴルフを先頭へ） -->
+                        <button class="hobby-button hobby-btn w-full py-6 px-6 rounded-xl font-bold text-lg shadow-md hover:shadow-lg transition-all text-left flex items-center justify-between" data-hobby="golf">
+                            <span class="text-2xl">🏌️‍♂️</span>
+                            <span class="flex-1 ml-4">ゴルフ・<br>コース巡り</span>
+                            <span class="text-2xl">→</span>
+                        </button>
+
+                        <!-- ホビーボタン1 -->
+                        <button class="hobby-button hobby-btn w-full py-6 px-6 rounded-xl font-bold text-lg shadow-md hover:shadow-lg transition-all text-left flex items-center justify-between" data-hobby="soccer">
+                            <span class="text-2xl">⚽️</span>
+                            <span class="flex-1 ml-4">サッカー観戦・<br>スタジアム巡り</span>
+                            <span class="text-2xl">→</span>
+                        </button>
+
+                        <!-- ホビーボタン2 -->
+                        <button class="hobby-button hobby-btn w-full py-6 px-6 rounded-xl font-bold text-lg shadow-md hover:shadow-lg transition-all text-left flex items-center justify-between" data-hobby="anime">
+                            <span class="text-2xl">🎬</span>
+                            <span class="flex-1 ml-4">アニメ聖地巡礼・<br>物語の舞台探訪</span>
+                            <span class="text-2xl">→</span>
+                        </button>
+
+                        <!-- ホビーボタン3 -->
+                        <button class="hobby-button hobby-btn w-full py-6 px-6 rounded-xl font-bold text-lg shadow-md hover:shadow-lg transition-all text-left flex items-center justify-between" data-hobby="idol">
+                            <span class="text-2xl">🎤</span>
+                            <span class="flex-1 ml-4">アイドル推し活・<br>ライブ遠征を楽しむ旅</span>
+                            <span class="text-2xl">→</span>
+                        </button>
+
+                        <!-- ホビーボタン4（サイクリング） -->
+                        <button class="hobby-button hobby-btn w-full py-6 px-6 rounded-xl font-bold text-lg shadow-md hover:shadow-lg transition-all text-left flex items-center justify-between" data-hobby="cycling">
+                            <span class="text-2xl">🚴</span>
+                            <span class="flex-1 ml-4">サイクリング・<br>自然とグルメを楽しむ旅</span>
+                            <span class="text-2xl">→</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ステップ3：おすすめパッケージ提案画面 -->
+            <div id="step3" class="step step-container pb-12">
+                <div class="flex-1 flex flex-col justify-between">
+                    <!-- ヘッダー -->
+                    <div class="pt-8 pb-6">
+                        <h2 class="text-2xl font-bold text-center">
+                            あなたにおすすめの旅
+                        </h2>
+                    </div>
+
+                    <!-- メインコンテンツ -->
+                    <div class="flex-1 flex flex-col justify-center space-y-6">
+                        <!-- パッケージ画像 -->
+                        <a id="packageImageLink" href="#" target="_blank" rel="noopener noreferrer" class="surface-card surface-card-hero block cursor-pointer" aria-label="おすすめの旅の詳細を見る">
+                            <img id="packageImage" src="" alt="パッケージ画像" class="w-full h-80 object-cover">
+                        </a>
+
+                        <!-- パッケージ情報 -->
+                        <div class="space-y-3">
+                            <h3 id="packageTitle" class="text-2xl font-bold text-gray-800">
+                                パッケージタイトル
+                            </h3>
+                            <p id="packageDesc" class="text-gray-600 text-base leading-relaxed">
+                                パッケージの説明がここに表示されます。
+                            </p>
+                            <!-- 旅検索フォーム -->
+                            <div class="bg-gradient-to-r from-orange-50 to-amber-50 rounded-lg p-4 mt-4 border-l-4 border-orange-600">
+                                <form id="travelSearchForm" class="space-y-2">
+                                    <p class="text-sm font-semibold text-orange-700 mb-3">見たい旅が見つかりませんか？</p>
+                                    <input 
+                                        type="text" 
+                                        id="travelSearchInput" 
+                                        placeholder="例：温泉、グルメ、歴史、アウトドア..." 
+                                        class="w-full px-4 py-3 rounded-lg border border-orange-200 text-gray-700 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-orange-500"
+                                        autocomplete="off"
+                                    >
+                                    <button type="submit" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-semibold py-2 px-4 rounded-lg transition-all">
+                                        🔍 このキーワードで旅を探す
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- 検索結果表示エリア -->
+                            <div id="searchResultsSection" class="hidden mt-6 pt-6 border-t border-gray-200 space-y-4">
+                                <h4 class="text-lg font-bold text-gray-800">🔍 検索結果：<span id="searchKeywordDisplay"></span></h4>
+                                <div id="searchResultsList" class="space-y-3 max-h-80 overflow-y-auto"></div>
+                            </div>
+                        </div>
+
+                        <!-- 関連紹介スライド -->
+                        <div id="relatedSection" class="space-y-3 hidden">
+                            <div class="flex items-end justify-between">
+                                <h4 class="text-lg font-bold text-gray-800">関連のおすすめ</h4>
+                                <span class="text-xs text-gray-500">左右にスライド</span>
+                            </div>
+                            <div id="relatedCarousel" class="related-carousel"></div>
+                        </div>
+                    </div>
+
+                    <!-- ボタン -->
+                    <div class="space-y-3 pt-8">
+                        <button id="backToStep2Btn" class="w-full btn-secondary py-3 px-6 rounded-xl font-bold text-base transition-all">
+                            ← 趣味選択に戻る
+                        </button>
+                        <button id="favoriteBtn" class="w-full btn-secondary py-3 px-6 rounded-xl font-bold text-base transition-all">
+                            💝 お気に入りに保存（ログイン）
+                        </button>
+                        <a id="detailBtn" href="https://recommend.jr-central.co.jp/#sec-area" target="_blank" rel="noopener noreferrer" class="w-full btn-primary text-white py-4 px-6 rounded-xl font-bold text-lg shadow-lg hover:shadow-xl transition-all block text-center">
+                            🔍 詳細を見る
+                        </a>
+                    </div>
+
+                    <!-- フィードバック入力欄 -->
+                    <div class="mt-8 pt-6 border-t border-gray-200 space-y-3 bg-white/95 rounded-2xl p-5 shadow-sm border border-gray-200">
+                        <p class="text-sm text-gray-700 leading-relaxed">
+                            他に興味のある趣味がある場合はこちらに入力してください。<br>今後の施策の参考にします。
+                        </p>
+                        <form id="feedbackForm" class="space-y-2">
+                            <input 
+                                type="text" 
+                                id="feedbackInput" 
+                                placeholder="例：登山、温泉、グルメツアー..." 
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500"
+                            >
+                            <button type="submit" class="w-full btn-primary text-white py-2 px-4 rounded-lg font-semibold text-sm">
+                                送信する
+                            </button>
+                        </form>
+                        <p id="feedbackThanks" class="hidden text-sm text-gray-700 leading-relaxed text-center py-2">
+                            ご協力ありがとうございます。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- フッター -->
+    <footer class="bg-white/95 backdrop-blur border-t border-orange-200/30 py-12 mt-16">
+        <div class="max-w-sm mx-auto px-4">
+            <!-- Xへの案内 -->
+            <div class="mb-10 text-center">
+                <a href="https://x.com/oshitabi_update" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-6 py-3 bg-black text-white rounded-lg hover:shadow-lg transition-all transform hover:scale-105 font-medium">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.627l-5.1-6.658-5.712 6.658H2.562l7.73-8.835L1.097 2.25h6.605l4.713 6.231 5.579-6.231zm-.565 19.5h1.828L5.41 4.125H3.45z"/></svg>
+                    推し旅X
+                </a>
+            </div>
+
+            <!-- READ ME セクション -->
+            <div class="mb-10 pb-10 border-b border-orange-100">
+                <h3 class="font-bold text-lg text-gray-800 mb-4">ご一読ください</h3>
+                <div class="space-y-3 text-sm text-gray-700 leading-relaxed">
+                    <p class="font-semibold text-orange-600">⚠️ 本サイトは非公式の情報紹介サイトです</p>
+                    <p>• 掲載されている情報は変更される可能性があります</p>
+                    <p>• 各キャンペーンの詳細は推し旅の公式サイトをご確認ください</p>
+                    <p>• 企画内容に変更・中止があった場合、きっぷの払い戻しにはお応えできません</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+
+        // クイズ答えのデータ定義
+        const quizAnswers = {
+            takayama: {
+                title: '飛騨高山',
+                description: '飛騨高山は北アルプスの麓に広がる歴史ある城下町です。古い町並みや朝市、伝統工芸が残り、飛騨牛などの郷土料理や温泉も楽しめます。名古屋方面からのアクセスも良く、自然と文化の両方を味わえる観光地です。',
+                image: 'takayama.png'
+            },
+            tosuppa: {
+                title: 'カッパ',
+                description: 'かっぱのキャラクター。周りのかっぱとは違うものを頭にのせて個性を出したいと思っている。自分に似合うものを探しているもののなかなか良いものが見つからず、今のところ一番しっくりくる買い物袋をのせている。',
+                image: 'https://tspoint.jr-central.co.jp/assets/img/pages/tosuppa/index/tosuppa.gif'
+            }
+        };
+
+        // URLパラメータから現在のクイズタイプを取得（デフォルト: takayama）
+        const urlParams = new URLSearchParams(window.location.search);
+        const currentQuiz = urlParams.get('quiz') || 'takayama';
+        const currentAnswer = quizAnswers[currentQuiz] || quizAnswers.takayama;
+
+        // パッケージデータ（フラット化：全パッケージをリスト化）
+        const allPackages = [
+            {
+                id: 'soccer',
+                title: '🧡 清水エスパルス 推し旅特別企画',
+                desc: '清水エスパルスとJR東海のコラボ企画をベースにした、スタジアム応援と新幹線旅をつなぐ特別な推し旅です。試合観戦の高揚感を、そのまま旅の体験につなげます。',
+                image: 'https://recommend.jr-central.co.jp/oshi-tabi/s-pulse/2026specialseason/img/kv_banner.jpg',
+                url: 'https://recommend.jr-central.co.jp/oshi-tabi/s-pulse/2026specialseason/',
+                keywords: ['サッカー', 'スタジアム', '応援', 'サッカー観戦', 'エスパルス', '清水エスパルス', 'しみずえすぱるす', 'S-Pulse', 'Jリーグ', 'J1']
+            },
+            {
+                id: 'anime',
+                title: '🎬 五等分の花嫁×推し旅（五等分の花嫁 3rd）',
+                desc: '「五等分の花嫁」コラボの推し旅。名古屋を舞台にしたスタンプラリーやボイスドラマ、限定グッズなど車内コンテンツが楽しめます。',
+                image: 'https://recommend.jr-central.co.jp/oshi-tabi/5hanayome3rd/img/mv_pc.png',
+                url: 'https://recommend.jr-central.co.jp/oshi-tabi/5hanayome3rd/',
+                keywords: ['アニメ', '五等分', '五等分の花嫁', 'ごとうぶんのはなよめ', '聖地巡礼', 'アニメコラボ', '名古屋', 'イチカ', 'ニーノ', 'ミク', 'ヨーツバ', 'イツキ']
+            },
+            {
+                id: 'idol',
+                title: '🌸 FRUITS ZIPPER×JR東海（アイドルコラボ）',
+                desc: 'FRUITS ZIPPERの東海道新幹線限定コンテンツ。トークやARフォトフレーム、抽選プレゼントなど、車内で楽しめる特典が充実しています。',
+                image: 'https://recommend.jr-central.co.jp/oshi-tabi/fruitszipper5th/img/KV-img.jpg',
+                url: 'https://recommend.jr-central.co.jp/oshi-tabi/fruitszipper5th/',
+                keywords: ['アイドル', '推し活', 'FRUITS ZIPPER', 'フルーツジッパー', 'ふるっぱー', 'フルッパー', 'FZ', 'FZPR', 'ライブ', 'グッズ']
+            },
+            {
+                id: 'cycling',
+                title: '🚴 浜名湖サイクリング（サイクリング）',
+                desc: '浜名湖サイクリングの紹介ページ。レンタサイクル情報やおすすめルート、クーポン情報などを掲載。ゆるめのチャレンジで自然とグルメを楽しめます。',
+                image: 'https://recommend.jr-central.co.jp/hamanako-cyc/assets/img/top/img-kv@2x.png',
+                url: 'https://recommend.jr-central.co.jp/hamanako-cyc/',
+                keywords: ['サイクリング', 'さいくりんぐ', '浜名湖', 'はまなこ', 'グルメ', '自然', 'レンタル', 'ロードバイク', 'シティバイク']
+            },
+            {
+                id: 'golf',
+                title: '⛳️ ゴルフ・コース巡り（静岡）',
+                desc: '静岡エリアのゴルフ場をめぐるプラン。アクセスや宿泊、スループレー情報などをまとめたツアー案内です。',
+                image: 'https://travel.jr-central.co.jp/plan/area/shizuoka/golf/images/mv_pc.webp',
+                url: 'https://travel.jr-central.co.jp/plan/area/shizuoka/golf/',
+                keywords: ['ゴルフ', 'ごるふ', 'コース巡り', '静岡', 'しずおか', 'グリーン', 'ラウンド', 'キャディ']
+            },
+            {
+                id: 'anime-related-1',
+                title: '🎬 薬屋のひとりごと×JR東海',
+                desc: '薬屋のふたりたび 大阪篇',
+                image: 'https://recommend.jr-central.co.jp/oshi-tabi/kusuriya003/assets/images/mv.webp',
+                url: 'https://recommend.jr-central.co.jp/oshi-tabi/kusuriya003/',
+                keywords: ['アニメ', '薬屋', '薬屋のひとりごと', 'くすりやのひとりごと', '大阪', 'おおさか', '聖地', 'アニメコラボ', 'ファンタジー']
+            },
+            {
+                id: 'anime-related-2',
+                title: '🎬 呪術廻戦×JR東海 新幹線で行く じゅじゅ探訪',
+                desc: '第3弾！名古屋で楽しめる限定企画',
+                image: 'https://recommend.jr-central.co.jp/oshi-tabi/jujutanbo03/img/top/kv.jpg',
+                url: 'https://recommend.jr-central.co.jp/oshi-tabi/jujutanbo03/',
+                keywords: ['アニメ', '呪術廻戦', 'じゅじゅつかいせん', 'JJK', '名古屋', '聖地巡礼', 'じゅじゅ', '虎杖', '伏黒']
+            },
+            {
+                id: 'idol-related-1',
+                title: 'BE:FIRST × JR東海',
+                desc: '音声コンテンツやプレゼント企画が楽しめるBE:FIRSTコラボ第2弾。',
+                image: 'https://recommend.jr-central.co.jp/oshi-tabi/befirst2nd/img/pic_profile@2x.webp',
+                url: 'https://recommend.jr-central.co.jp/oshi-tabi/befirst2nd/',
+                keywords: ['アイドル', 'BE:FIRST', 'ビーファースト', 'びーふぁーすと', 'BFF', 'ライブ', '推し活', 'グッズ', 'ボーイズグループ']
+            },
+            {
+                id: 'idol-related-2',
+                title: 'NiziU × JR東海',
+                desc: '貸切新幹線ツアーや車内装飾など、NiziU仕様の特別な旅。',
+                image: 'https://recommend.jr-central.co.jp/oshi-tabi/niziuexpress/img/pic_hero@2x.webp?v=2604002',
+                url: 'https://recommend.jr-central.co.jp/oshi-tabi/niziuexpress/',
+                keywords: ['アイドル', 'NiziU', 'ニジユー', 'にじゅー', 'JYP', 'ライブ', '推し活', '貸切', 'ガールズグループ']
+            },
+            {
+                id: 'takarazuka',
+                title: '🎭 月組公演 × JR東海（宝塚月組推し旅）',
+                desc: '宝塚歌劇団月組の公演とJR東海のコラボ企画。宝塚劇場での観劇体験を新幹線の旅で一層特別に。',
+                image: 'https://recommend.jr-central.co.jp/oshi-tabi/takarazuka_moon/img/home/mv02.png?20260102',
+                url: 'https://recommend.jr-central.co.jp/oshi-tabi/takarazuka_moon/',
+                keywords: ['宝塚', 'たからづか', 'ミュージカル', '月組', 'つきぐみ', '観劇', '推し活', 'グッズ', '宝塚歌劇団']
+            },
+            {
+                id: 'neo-porte',
+                title: '🎤 NEO PORTE × JR東海',
+                desc: 'NEO PORTEの推し旅企画。アイドルグループとの特別なコラボで、推し活を新幹線でも満喫。',
+                image: 'https://recommend.jr-central.co.jp/oshi-tabi/neo-porte/img/kv.jpg',
+                url: 'https://recommend.jr-central.co.jp/oshi-tabi/neo-porte/',
+                keywords: ['アイドル', 'NEO PORTE', 'ねおぽーと', 'ネオポルテ', 'ライブ', '推し活', 'グッズ']
+            },
+            {
+                id: 'nexz',
+                title: '🌟 NEXZ SEASON2 × JR東海',
+                desc: 'NEXZシーズン2の推し旅。次世代を担うアイドルグループとのコラボ企画で、特別な体験を実現。',
+                image: 'https://recommend.jr-central.co.jp/oshi-tabi/nexz_season2/img/img_mv01.jpg',
+                url: 'https://recommend.jr-central.co.jp/oshi-tabi/nexz_season2/',
+                keywords: ['アイドル', 'NEXZ', 'ねくず', 'ネクスト', 'ライブ', '推し活', 'グッズ', 'ボーイズグループ']
+            },
+            {
+                id: 'grampus',
+                title: '⚽ 名古屋グランパス × JR東海',
+                desc: '名古屋グランパスとJR東海のコラボ企画。豊田スタジアムへの応援旅を特別に楽しめる推し旅です。',
+                image: 'https://recommend.jr-central.co.jp/oshi-tabi/grampus/img/pc-mv.png',
+                url: 'https://recommend.jr-central.co.jp/oshi-tabi/grampus/',
+                keywords: ['サッカー', '名古屋グランパス', 'なごやぐらんぱす', 'グランパス', '応援', 'スポーツ', '豊田スタジアム']
+            },
+            {
+                id: 'cutiestreet',
+                title: '💫 キューティーストリート × JR東海',
+                desc: 'キューティーストリートメンバーの推し旅。アイドルグループと共に特別な旅を体験。',
+                image: 'https://recommend.jr-central.co.jp/oshi-tabi/cutiestreet/img/img_kv-pc.jpg',
+                url: 'https://recommend.jr-central.co.jp/oshi-tabi/cutiestreet/',
+                keywords: ['アイドル', 'キューティーストリート', 'きゅーてぃーすとりーと', 'CUTIE STREET', 'ライブ', '推し活']
+            },
+            {
+                id: 'funfunflower',
+                title: '🌼 FunFunFlower × JR東海',
+                desc: 'FunFunFlowerの推し旅企画。楽しさいっぱいのアイドルグループとの新幹線での思い出作り。',
+                image: 'https://recommend.jr-central.co.jp/oshi-tabi/funfunflower/img/pc_mv.jpg',
+                url: 'https://recommend.jr-central.co.jp/oshi-tabi/funfunflower/',
+                keywords: ['アイドル', 'FunFunFlower', 'ふんふんふらわー', 'ライブ', '推し活', 'グッズ']
+            },
+            {
+                id: 'doremignon',
+                title: '✨ どれみにょん × JR東海',
+                desc: 'どれみにょんメンバーとの推し旅。新幹線で広がるアイドル推し活の新しい形。',
+                image: 'https://recommend.jr-central.co.jp/oshi-tabi/doremignon/assets/images/banner.webp',
+                url: 'https://recommend.jr-central.co.jp/oshi-tabi/doremignon/',
+                keywords: ['アイドル', 'どれみにょん', 'ドレミニョン', 'ライブ', '推し活']
+            },
+            {
+                id: 'nijisanji',
+                title: '🎮 にじさんじ7周年 × JR東海',
+                desc: 'VTuberグループ「にじさんじ」の7周年記念推し旅。VTuber推し活の新幹線での展開。',
+                image: 'https://recommend.jr-central.co.jp/oshi-tabi/nijisanji_7th/img/img_VACHSS.jpg',
+                url: 'https://recommend.jr-central.co.jp/oshi-tabi/nijisanji_7th/',
+                keywords: ['VTuber', 'にじさんじ', 'Vtuber', '推し活', 'イベント', 'グッズ', '7周年']
+            },
+            {
+                id: 'pokemonpoca',
+                title: '🎮 ポケモン × JR東海（ポカポケ）',
+                desc: 'ポケモンとのコラボ推し旅企画。ポケモン好きな全年代に向けた新幹線での楽しい体験。',
+                image: 'https://recommend.jr-central.co.jp/oshi-tabi/pocoapokemon/img/img-pocoa.jpg',
+                url: 'https://recommend.jr-central.co.jp/oshi-tabi/pocoapokemon/',
+                keywords: ['ポケモン', 'ぽけもん', 'Pokemon', 'グッズ', 'アニメ', 'ゲーム', '推し活', 'ピカチュウ']
+            },
+            {
+                id: 'toukenranbu',
+                title: '⚔️ 刀剣乱舞 北野天神2026 × JR東海',
+                desc: '刀剣乱舞と北野天神の舞台設定でのコラボ推し旅。歴史と推し活の融合。',
+                image: 'https://recommend.jr-central.co.jp/oshi-tabi/toukenranbu-kitano-tenjin2026/img/mv_pc.png',
+                url: 'https://recommend.jr-central.co.jp/oshi-tabi/toukenranbu-kitano-tenjin2026/',
+                keywords: ['刀剣乱舞', 'とうけんらんぶ', 'touken', '舞台', '歴史', '推し活', 'グッズ', '北野天神']
+            },
+            {
+                id: 'danganronpa',
+                title: '🎮 ダンガンロンパ × JR東海',
+                desc: 'ゲーム「ダンガンロンパ」とのコラボ推し旅。推理ゲーム好きとアイドル推し層が楽しめる企画。',
+                image: 'https://recommend.jr-central.co.jp/oshi-tabi/danganronpa/img/mv_pc.png',
+                url: 'https://recommend.jr-central.co.jp/oshi-tabi/danganronpa/',
+                keywords: ['ダンガンロンパ', 'だんがんろんぱ', 'Danganronpa', 'ゲーム', 'グッズ', '推し活', 'イベント']
+            },
+            {
+                id: 'daiya-sai',
+                title: '⚾ 大矢祭2026 × JR東海',
+                desc: '野球イベント「大矢祭」とのコラボ推し旅。野球ファンと推し活の交差点。',
+                image: 'https://recommend.jr-central.co.jp/oshi-tabi/daiyasai2026/img/photo01.jpg',
+                url: 'https://recommend.jr-central.co.jp/oshi-tabi/daiyasai2026/',
+                keywords: ['野球', 'やきゅう', 'イベント', 'スポーツ', '推し活', 'グッズ', '大矢祭']
+            },
+            {
+                id: 'mazzel',
+                title: '🎤 Mazzel × JR東海',
+                desc: 'アイドルグループ「Mazzel」の推し旅企画。新幹線で推し活をより身近に。',
+                image: 'https://recommend.jr-central.co.jp/oshi-tabi/mazzel/img/img_mv02.png',
+                url: 'https://recommend.jr-central.co.jp/oshi-tabi/mazzel/',
+                keywords: ['アイドル', 'Mazzel', 'まぜる', 'マッゼル', 'ライブ', '推し活', 'グッズ']
+            },
+            {
+                id: 'hetalia-musical',
+                title: '🎭 ヘタリア ミュージカル春公演 × JR東海',
+                desc: 'ヘタリアの春ミュージカル公演とのコラボ推し旅。観劇と新幹線旅を組み合わせた企画。',
+                image: 'https://recommend.jr-central.co.jp/oshi-tabi/musical_hetalia_spring/img/MV_PC.png',
+                url: 'https://recommend.jr-central.co.jp/oshi-tabi/musical_hetalia_spring/',
+                keywords: ['ヘタリア', 'へたりあ', 'Hetalia', 'ミュージカル', '観劇', '推し活', 'グッズ']
+            },
+            {
+                id: 'tetsuoshi-future',
+                title: '🚂 鉄推し フューチャー × JR東海',
+                desc: '鉄道ファン向けアイドル企画。鉄道×推し活の新しい推し旅体験。',
+                image: 'https://recommend.jr-central.co.jp/oshi-tabi/tetsuoshi-future/img/kv.png',
+                url: 'https://recommend.jr-central.co.jp/oshi-tabi/tetsuoshi-future/',
+                keywords: ['鉄道', 'てつどう', 'アイドル', '推し活', '乗車', 'グッズ', '鉄ヲタ']
+            },
+            {
+                id: 'ayafubumi',
+                title: '🌸 彩風あみ × JR東海',
+                desc: '声優・彩風あみとのコラボ推し旅。声優推し活の新しい展開。',
+                image: 'https://recommend.jr-central.co.jp/oshi-tabi/ayafubumi/img/title_pc.webp',
+                url: 'https://recommend.jr-central.co.jp/oshi-tabi/ayafubumi/',
+                keywords: ['声優', 'せいゆう', '彩風あみ', 'あやかぜあみ', '推し活', 'グッズ', 'イベント']
+            },
+            {
+                id: 'lovelive-sunshine-2026',
+                title: '🎵 ラブライブ！サンシャイン!!2026-2027 × JR東海',
+                desc: 'ラブライブサンシャインの2026-2027年版推し旅。Aqoursメンバーとの新幹線での特別な時間。',
+                image: 'https://recommend.jr-central.co.jp/oshi-tabi/lovelive_sunshine_2026_2027/img/mv_pc.png',
+                url: 'https://recommend.jr-central.co.jp/oshi-tabi/lovelive_sunshine_2026_2027/',
+                keywords: ['ラブライブ', 'らぶらいぶ', 'Love Live', 'Aqours', 'アニメ', '推し活', 'ライブ']
+            },
+            {
+                id: 'dish',
+                title: '🎤 Dish!! × JR東海',
+                desc: 'アイドルグループ「Dish!!」の推し旅企画。次世代アイドルとの新幹線での推し活体験。',
+                image: 'https://recommend.jr-central.co.jp/oshi-tabi/dish/img/img_mv-pc.jpg',
+                url: 'https://recommend.jr-central.co.jp/oshi-tabi/dish/',
+                keywords: ['アイドル', 'Dish!!', 'でぃっしゅ', 'ライブ', '推し活', 'グッズ']
+            },
+            {
+                id: 'sakutabi-kyoto',
+                title: '🌸 桜旅 京都 × JR東海',
+                desc: '京都の桜と推し活を組み合わせた特別な旅。春の風情を感じながら新幹線で推し活。',
+                image: 'https://recommend.jr-central.co.jp/oshi-tabi/sakutabi_kyoto/img/mv_chara.png',
+                url: 'https://recommend.jr-central.co.jp/oshi-tabi/sakutabi_kyoto/',
+                keywords: ['京都', 'きょうと', '桜', 'さくら', '季節', '観光', '推し活', '春']
+            },
+            {
+                id: 'koetabi-vol1',
+                title: '🎙️ 声旅 Volume01 × JR東海',
+                desc: '声優による推し旅企画。音声コンテンツと新幹線旅の融合体験。',
+                image: 'https://oshi-tabi.voistock.com/view/event/koetabi/volume01/img/banner.jpg',
+                url: 'https://oshi-tabi.voistock.com/koetabi/volume01/',
+                keywords: ['声優', 'せいゆう', '声旅', 'こえたび', '推し活', 'コンテンツ', 'グッズ']
+            },
+            {
+                id: 'sweetsteady',
+                title: '💖 SWEET STEADY × JR東海',
+                desc: 'SWEET STEADYメンバーとの推し旅。甘くて素敵なアイドル体験。',
+                image: 'https://recommend.jr-central.co.jp/oshi-tabi/sweetsteady/img/MV_sp.png',
+                url: 'https://recommend.jr-central.co.jp/oshi-tabi/sweetsteady/',
+                keywords: ['アイドル', 'SWEET STEADY', 'すぃーとすてぃーでぃ', 'ライブ', '推し活', 'グッズ']
+            },
+            {
+                id: 'marines2026',
+                title: '⚾ 千葉ロッテマリーンズ2026 × JR東海',
+                desc: '野球チーム・千葉ロッテマリーンズとのコラボ推し旅。応援を新幹線で更に特別に。',
+                image: 'https://recommend.jr-central.co.jp/oshi-tabi/marines2026/img/collabo/name-03.svg',
+                url: 'https://recommend.jr-central.co.jp/oshi-tabi/marines2026/',
+                keywords: ['野球', 'やきゅう', 'マリーンズ', 'まりーんず', '千葉ロッテ', 'スポーツ', '応援', 'グッズ']
+            },
+            {
+                id: 'roirom2026',
+                title: '🎶 ROI ROM 2026 × JR東海（Rolling Stone Japan）',
+                desc: 'ローリングストーンジャパンの音楽フェスティバルコラボ推し旅。音楽と旅の融合。',
+                image: 'https://rollingstonejapan.com/static_html/feature/jrcentral-roirom-2026/img/jr_02.jpg',
+                url: 'https://rollingstonejapan.com/feature/jrcentral-roirom-2026',
+                keywords: ['音楽', 'おんがく', 'ロック', 'ろっく', 'フェス', 'グッズ', 'ライブ', 'Rolling Stone']
+            },
+            {
+                id: 'sazabys-limited-3rd',
+                title: '🎸 LIMITED EXPRESS サザビーズ3rd × JR東海',
+                desc: 'ロックバンド「サザビーズ」の3rd企画。ライブ遠征と新幹線旅をつなぐ推し活プランです。',
+                image: 'https://recommend.jr-central.co.jp/oshi-tabi/04limitedsazabys3rd/img/kv.png',
+                url: 'https://recommend.jr-central.co.jp/oshi-tabi/04limitedsazabys3rd/',
+                keywords: ['バンド', 'ばんど', 'サザビーズ', 'さざびーず', 'ロック', 'ライブ', '推し活', '3rd']
+            },
+            {
+                id: 'mankai-stage-2026',
+                title: '🎭 MANKAIカンパニー ステージ 2026 × JR東海',
+                desc: 'MANKAIカンパニーの舞台作品とコラボ推し旅。舞台観劇と新幹線旅の融合。',
+                image: 'https://recommend.jr-central.co.jp/oshi-tabi/mankai-stage/ss2026/img/kv.jpg',
+                url: 'https://recommend.jr-central.co.jp/oshi-tabi/mankai-stage/ss2026/',
+                keywords: ['舞台', 'ぶたい', 'MANKAIカンパニー', 'まんかいかんぱにー', '観劇', '推し活', 'グッズ']
+            },
+            {
+                id: 'vspo',
+                desc: 'VTuberグループ「VSpolis」の推し旅企画。配信やイベントを楽しむ推し活向けの特別プランです。',
+                title: '🎮 VSpolis × JR東海',
+                image: 'https://recommend.jr-central.co.jp/oshi-tabi/musical_hetalia_spring/img/MV_PC.png',
+                image: 'https://recommend.jr-central.co.jp/oshi-tabi/vspo/img/img_main.jpg',
+                url: 'https://recommend.jr-central.co.jp/oshi-tabi/vspo/',
+                keywords: ['VTuber', 'Vtuber', 'VSpolis', 'ぶいすぽいりす', '推し活', 'イベント', 'グッズ']
+            },
+            {
+                id: 'shingintama-movie',
+                title: '🎬 新銀河映画 × JR東海',
+                desc: '新銀河映画とのコラボ推し旅。映画鑑賞と新幹線旅の特別な組み合わせ。',
+                image: 'https://recommend.jr-central.co.jp/oshi-tabi/shingintamamovie/img/kv.jpg',
+                url: 'https://recommend.jr-central.co.jp/oshi-tabi/shingintamamovie/',
+                keywords: ['映画', 'えいが', '新銀河', 'しんぎんが', '鑑賞', 'グッズ', '推し活']
+            },
+            {
+                id: 'tokisengumi-3rd',
+                title: '🎤 東京女子流 3rd × JR東海',
+                desc: '東京女子流の3rd企画。ダンス＆ボーカルグループとの推し旅体験。',
+                image: 'https://recommend.jr-central.co.jp/oshi-tabi/tokisen-3rd/img/img_mv.png',
+                url: 'https://recommend.jr-central.co.jp/oshi-tabi/tokisen-3rd/',
+                keywords: ['アイドル', 'アイドル', '東京女子流', 'とうきょうじょしりゅう', 'TJF', 'ダンス', 'ライブ', '推し活']
+            },
+            {
+                id: 'mssp',
+                title: '🎮 MSSP × JR東海',
+                desc: 'ゲーム配信グループ「MSSP」の推し旅企画。ゲーム推し活の新幹線での展開。',
+                image: 'https://recommend.jr-central.co.jp/oshi-tabi/mssp/img/kv.jpg',
+                url: 'https://recommend.jr-central.co.jp/oshi-tabi/mssp/',
+                keywords: ['ゲーム配信', 'ゲーム', 'MSSP', 'えむえすえすぴー', '推し活', 'イベント', 'グッズ', '動画']
+            },
+            {
+                id: 'straykids-5th-02',
+                title: '🌟 Stray Kids 5th 02 × JR東海',
+                desc: 'K-POPグループ「Stray Kids」の5th企画02弾。国際的な推し活体験。',
+                image: 'https://recommend.jr-central.co.jp/oshi-tabi/straykids5th02/img/img_hero@2x.webp',
+                url: 'https://recommend.jr-central.co.jp/oshi-tabi/straykids5th02/',
+                keywords: ['K-POP', 'ケーポップ', 'Stray Kids', 'ストレイキッズ', 'ライブ', '推し活', 'グッズ', 'JYP']
+            }
+        ];
+
+        const packages = {
+            soccer: {
+                title: '🧡 清水エスパルス 推し旅特別企画',
+                desc: '清水エスパルスとJR東海のコラボ企画をベースにした、スタジアム応援と新幹線旅をつなぐ特別な推し旅です。試合観戦の高揚感を、そのまま旅の体験につなげます。',
+                image: 'https://recommend.jr-central.co.jp/oshi-tabi/s-pulse/2026specialseason/img/kv_banner.jpg',
+                campaign: '清水エスパルス✕JR東海 応援宣言！第2弾のページへご案内します。',
+                url: 'https://recommend.jr-central.co.jp/oshi-tabi/s-pulse/2026specialseason/',
+                related: [
+                    {
+                        title: 'Jリーグ招待',
+                        desc: '国立競技場でJリーグの試合を観戦しよう！EXサービス会員向けの招待企画。',
+                        image: 'https://recommend.jr-central.co.jp/oshi-tabi/jleague/img/img_mv.jpg',
+                        url: 'https://recommend.jr-central.co.jp/oshi-tabi/jleague/'
+                    },
+                    {
+                        title: '高校サッカー準決勝',
+                        desc: '特別席観戦＆北澤豪氏と裏側見学。国立競技場の裏側も楽しめる企画。',
+                        image: 'https://recommend.jr-central.co.jp/oshi-tabi/jleague/img/img_detail01.jpg',
+                        url: 'https://recommend.jr-central.co.jp/oshi-tabi/contents038.html'
+                    }
+                ]
+            },
+            anime: {
+                title: '🎬 五等分の花嫁×推し旅（五等分の花嫁 3rd）',
+                desc: '「五等分の花嫁」コラボの推し旅。名古屋を舞台にしたスタンプラリーやボイスドラマ、限定グッズなど車内コンテンツが楽しめます。',
+                image: 'https://recommend.jr-central.co.jp/oshi-tabi/5hanayome3rd/img/mv_pc.png',
+                campaign: '五等分の花嫁×JR東海 コラボ特設ページへ',
+                url: 'https://recommend.jr-central.co.jp/oshi-tabi/5hanayome3rd/',
+                related: [
+                    {
+                        title: '🎬 薬屋のひとりごと×JR東海',
+                        desc: '薬屋のふたりたび 大阪篇',
+                        image: 'https://recommend.jr-central.co.jp/oshi-tabi/kusuriya003/assets/images/mv.webp',
+                        url: 'https://recommend.jr-central.co.jp/oshi-tabi/kusuriya003/'
+                    },
+                    {
+                        title: '🎬 最終楽章 響け！ユーフォニアム×JR東海',
+                        desc: '劇場公開記念キャンペーン前編',
+                        image: 'https://recommend.jr-central.co.jp/oshi-tabi/eupho-finale_spring/img/ttl.png',
+                        url: 'https://recommend.jr-central.co.jp/oshi-tabi/eupho-finale_spring/'
+                    },
+                    {
+                        title: '🎬 呪術廻戦×JR東海 新幹線で行く じゅじゅ探訪',
+                        desc: '第3弾！名古屋で楽しめる限定企画',
+                        image: 'https://recommend.jr-central.co.jp/oshi-tabi/jujutanbo03/img/top/kv.jpg',
+                        url: 'https://recommend.jr-central.co.jp/oshi-tabi/jujutanbo03/'
+                    },
+                    {
+                        title: '🎬 負けヒロインが多すぎる！×JR東海',
+                        desc: 'Part2 豊橋へようこそ 雨森たきび先生書き下ろし',
+                        image: 'https://recommend.jr-central.co.jp/oshi-tabi/makeine4th/img/mv_pc.png',
+                        url: 'https://recommend.jr-central.co.jp/oshi-tabi/makeine4th/'
+                    },
+                    {
+                        title: '🎬 ラブライブ！サンシャイン!!×JR東海',
+                        desc: '僕らの旅は終わらない 沼津でノベルティGET',
+                        image: 'https://recommend.jr-central.co.jp/oshi-tabi/lovelive_sunshine_bokuranotabi/img/mv_pc.jpg',
+                        url: 'https://recommend.jr-central.co.jp/oshi-tabi/lovelive_sunshine_bokuranotabi/'
+                    }
+                ]
+            },
+            idol: {
+                title: '🌸 FRUITS ZIPPER×JR東海（アイドルコラボ）',
+                desc: 'FRUITS ZIPPERの東海道新幹線限定コンテンツ。トークやARフォトフレーム、抽選プレゼントなど、車内で楽しめる特典が充実しています。',
+                image: 'https://recommend.jr-central.co.jp/oshi-tabi/fruitszipper5th/img/KV-img.jpg',
+                campaign: 'FRUITS ZIPPER コラボ特設ページへ',
+                url: 'https://recommend.jr-central.co.jp/oshi-tabi/fruitszipper5th/',
+                related: [
+                    {
+                        title: 'BE:FIRST × JR東海',
+                        desc: '音声コンテンツやプレゼント企画が楽しめるBE:FIRSTコラボ第2弾。',
+                        image: 'https://recommend.jr-central.co.jp/oshi-tabi/befirst2nd/img/pic_profile@2x.webp',
+                        url: 'https://recommend.jr-central.co.jp/oshi-tabi/befirst2nd/'
+                    },
+                    {
+                        title: 'ちゃやまちアイドルパーク × JR東海',
+                        desc: '私立恵比寿中学編。車内限定トークやステッカー施策が楽しめます。',
+                        image: 'https://recommend.jr-central.co.jp/oshi-tabi/idolpark_01_ebichu/img/main_tit_pc.png',
+                        url: 'https://recommend.jr-central.co.jp/oshi-tabi/idolpark_01_ebichu/'
+                    },
+                    {
+                        title: 'NiziU × JR東海',
+                        desc: '貸切新幹線ツアーや車内装飾など、NiziU仕様の特別な旅。',
+                        image: 'https://recommend.jr-central.co.jp/oshi-tabi/niziuexpress/img/pic_hero@2x.webp?v=2604002',
+                        url: 'https://recommend.jr-central.co.jp/oshi-tabi/niziuexpress/'
+                    },
+                    {
+                        title: 'BEYOOOOONDS -会いにいこうキャンペーン-',
+                        desc: '車内限定コンテンツやノベルティ施策が揃う、会いにいこう企画。',
+                        image: 'https://recommend.jr-central.co.jp/oshi-tabi/beyooooonds4th/img/img_mv01_pc.png',
+                        url: 'https://recommend.jr-central.co.jp/oshi-tabi/beyooooonds4th/'
+                    },
+                    {
+                        title: '≠ME × JR東海',
+                        desc: 'Special Contentsや壁紙、ポストカードなど盛りだくさんの企画。',
+                        image: 'https://recommend.jr-central.co.jp/oshi-tabi/not-equal-me/img/top.jpg',
+                        url: 'https://recommend.jr-central.co.jp/oshi-tabi/not-equal-me/'
+                    },
+                    {
+                        title: 'IVE × JR東海',
+                        desc: 'Special Moviesやプレゼント施策、駅広告まで広がるIVEコラボ。',
+                        image: 'https://recommend.jr-central.co.jp/oshi-tabi/ive/img/pic_wonyoung@2x.webp',
+                        url: 'https://recommend.jr-central.co.jp/oshi-tabi/ive/'
+                    }
+                ]
+            },
+            cycling: {
+                title: '🚴 浜名湖サイクリング（サイクリング）',
+                desc: '浜名湖サイクリングの紹介ページ。レンタサイクル情報やおすすめルート、クーポン情報などを掲載。ゆるめのチャレンジで自然とグルメを楽しめます。',
+                image: 'https://recommend.jr-central.co.jp/hamanako-cyc/assets/img/top/img-kv@2x.png',
+                campaign: '浜名湖サイクリング 特設ページへ',
+                url: 'https://recommend.jr-central.co.jp/hamanako-cyc/',
+                related: []
+            },
+            golf: {
+                title: '⛳️ ゴルフ・コース巡り（静岡）',
+                desc: '静岡エリアのゴルフ場をめぐるプラン。アクセスや宿泊、スループレー情報などをまとめたツアー案内です。',
+                image: 'https://travel.jr-central.co.jp/plan/area/shizuoka/golf/images/mv_pc.webp',
+                campaign: '静岡ゴルフプランへ',
+                url: 'https://travel.jr-central.co.jp/plan/area/shizuoka/golf/',
+                related: [
+                    {
+                        title: '三島カントリークラブ（イメージ）',
+                        desc: '三島カントリークラブのイメージ画像',
+                        image: 'https://travel.jr-central.co.jp/plan/area/shizuoka/golf/images/ph002.webp',
+                        url: 'https://travel.jr-central.co.jp/plan/area/shizuoka/golf/#mishima'
+                    },
+                    {
+                        title: '掛川カントリークラブ（イメージ）',
+                        desc: '掛川カントリークラブのイメージ画像',
+                        image: 'https://travel.jr-central.co.jp/plan/area/shizuoka/golf/images/ph005.webp',
+                        url: 'https://travel.jr-central.co.jp/plan/area/shizuoka/golf/#kakegawa'
+                    }
+                ]
+            }
+        };
+
+        const packageGallery = document.getElementById('packageGallery');
+        if (packageGallery) {
+            packageGallery.innerHTML = allPackages.map(pkg => `
+                <div class="package-gallery-card">
+                    <img src="${pkg.image}" alt="${pkg.title}">
+                    <div class="package-title">${pkg.title}</div>
+                </div>
+            `).join('');
+        }
+
+        let currentStep = 1;
+        let selectedHobby = null;
+
+        // パッケージデータ（新しいallPackages配列から生成）
+
+        // ステップ切り替え関数（次画面は退出完了後に表示してフェードイン）
+        function switchStep(fromStep, toStep) {
+            const fromElement = document.getElementById(`step${fromStep}`);
+            const toElement = document.getElementById(`step${toStep}`);
+
+            // Ensure target is hidden and reset any states
+            toElement.classList.remove('active', 'is-exiting');
+            toElement.style.display = 'none';
+
+            // Start exit animation on current step
+            fromElement.classList.add('is-exiting');
+
+            let finished = false;
+            const finishTransition = () => {
+                if (finished) return;
+                finished = true;
+                fromElement.removeEventListener('transitionend', onEnd);
+                fromElement.classList.remove('is-exiting', 'active');
+                fromElement.style.display = 'none';
+
+                // Show target but keep it in initial (non-active) state, then trigger enter
+                toElement.style.display = 'flex';
+                // Double rAF to ensure the browser registers the state change
+                requestAnimationFrame(() => requestAnimationFrame(() => {
+                    toElement.classList.add('active');
+                    currentStep = toStep;
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }));
+            };
+
+            const onEnd = (e) => {
+                if (e.target !== fromElement) return;
+                finishTransition();
+            };
+
+            fromElement.addEventListener('transitionend', onEnd);
+
+            // Fallback in case transitionend doesn't fire (matches CSS duration)
+            setTimeout(() => {
+                finishTransition();
+            }, 680);
+        }
+
+        // ステップ1 → ステップ2
+        document.getElementById('nextBtn1').addEventListener('click', function() {
+            switchStep(1, 2);
+        });
+
+        // 戻るボタン
+        document.getElementById('backToStep1Btn').addEventListener('click', function() {
+            switchStep(2, 1);
+        });
+
+        // ヘッダーのサイト名をクリックで最初のページへ戻る
+        const siteHomeBtn = document.getElementById('siteHomeBtn');
+        if (siteHomeBtn) {
+            siteHomeBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (currentStep !== 1) {
+                    switchStep(currentStep, 1);
+                } else {
+                    // 既にステップ1ならスクロールだけ戻す
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            });
+        }
+
+        document.getElementById('backToStep2Btn').addEventListener('click', function() {
+            switchStep(3, 2);
+        });
+
+        // ステップ2のホビーボタンイベント
+        document.querySelectorAll('.hobby-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                selectedHobby = this.dataset.hobby;
+                updatePackage(selectedHobby);
+                switchStep(2, 3);
+            });
+
+            // リップルエフェクト
+            button.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                ripple.classList.add('button-ripple');
+                const rect = button.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                button.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // パッケージ更新関数
+        function updatePackage(hobby) {
+            const pkg = packages[hobby];
+            if (!pkg) {
+                console.error('パッケージが見つかりません:', hobby);
+                return;
+            }
+
+            document.getElementById('packageTitle').textContent = pkg.title;
+            document.getElementById('packageDesc').textContent = pkg.desc;
+            document.getElementById('packageImage').src = pkg.image;
+            document.getElementById('packageImage').alt = pkg.title;
+            document.getElementById('packageImageLink').href = pkg.url;
+            document.getElementById('detailBtn').href = 'https://recommend.jr-central.co.jp/#sec-area';
+
+            const relatedSection = document.getElementById('relatedSection');
+            const relatedCarousel = document.getElementById('relatedCarousel');
+            const relatedItems = pkg.related || [];
+
+            relatedCarousel.innerHTML = '';
+
+            if (relatedItems.length === 0) {
+                relatedSection.classList.add('hidden');
+                return;
+            }
+
+            relatedItems.forEach(item => {
+                const link = document.createElement('a');
+                link.href = item.url;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                link.className = 'surface-card block';
+                link.innerHTML = `
+                    <div class="surface-card-media aspect-[4/3] overflow-hidden bg-gray-100">
+                        <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="surface-card-body p-4 space-y-2">
+                        <p class="text-xs font-semibold text-orange-600">関連紹介</p>
+                        <h5 class="text-base font-bold text-gray-900">${item.title}</h5>
+                        <p class="text-sm text-gray-600 leading-relaxed">${item.desc}</p>
+                    </div>
+                `;
+                relatedCarousel.appendChild(link);
+            });
+
+            relatedSection.classList.remove('hidden');
+        }
+
+        // ボタンのイベントリスナー
+        document.getElementById('favoriteBtn').addEventListener('click', function() {
+            alert('ログイン機能は別途実装予定です');
+        });
+
+        // 解説トグル処理
+        (function(){
+            const btn = document.getElementById('showDescBtn');
+            const desc = document.getElementById('takayamaDesc');
+            if (btn && desc) {
+                btn.addEventListener('click', function() {
+                    const open = desc.classList.toggle('open');
+                    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                    btn.textContent = open ? '解説を閉じる' : '解説はこちら';
+                });
+            }
+        })();
+
+        // フィードバック入力フォーム処理
+        window.addEventListener('load', function(){
+            const form = document.getElementById('feedbackForm');
+            const input = document.getElementById('feedbackInput');
+            const thanks = document.getElementById('feedbackThanks');
+            if (form && input && thanks) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const text = input.value.trim();
+                    if (text.length === 0) {
+                        return;
+                    }
+                    // ローカルストレージに保存（デモ用）
+                    const feedbacks = JSON.parse(localStorage.getItem('feedbacks') || '[]');
+                    feedbacks.push({
+                        hobby: text,
+                        timestamp: new Date().toLocaleString('ja-JP')
+                    });
+                    localStorage.setItem('feedbacks', JSON.stringify(feedbacks));
+                    // フォームを非表示、メッセージを表示
+                    form.classList.add('hidden');
+                    thanks.classList.remove('hidden');
+                });
+            }
+
+            // 旅検索フォーム処理
+            const searchForm = document.getElementById('travelSearchForm');
+            const searchInput = document.getElementById('travelSearchInput');
+            const searchResultsSection = document.getElementById('searchResultsSection');
+            const searchResultsList = document.getElementById('searchResultsList');
+            const searchKeywordDisplay = document.getElementById('searchKeywordDisplay');
+
+            if (searchForm && searchInput) {
+                searchForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const keyword = searchInput.value.trim();
+                    if (keyword.length === 0) {
+                        return;
+                    }
+                    
+                    // キーワードマッチする旅を検索
+                    const matchedPackages = allPackages.filter(pkg => {
+                        const normalizedKeyword = keyword.toLowerCase();
+                        const titleMatch = (pkg.title || '').toLowerCase().includes(normalizedKeyword);
+                        const descMatch = (pkg.desc || '').toLowerCase().includes(normalizedKeyword);
+                        const keywordsMatch = (pkg.keywords || []).some(k => String(k).toLowerCase().includes(normalizedKeyword));
+                        return titleMatch || descMatch || keywordsMatch;
+                    });
+
+                    if (matchedPackages.length === 0) {
+                        searchResultsSection.classList.add('hidden');
+                        alert(`「${keyword}」に該当する旅が見つかりませんでした。別のキーワードをお試しください。`);
+                        return;
+                    }
+
+                    // 検索結果を表示
+                    searchKeywordDisplay.textContent = `「${keyword}」`;
+                    searchResultsList.innerHTML = '';
+
+                    // ひらがなのみのキーワードを判定する関数
+                    const isHiraganaOnly = (str) => {
+                        return /^[\u3040-\u309F]+$/.test(str);
+                    };
+
+                    matchedPackages.forEach(pkg => {
+                        const resultCard = document.createElement('a');
+                        resultCard.href = pkg.url;
+                        resultCard.target = '_blank';
+                        resultCard.rel = 'noopener noreferrer';
+                        resultCard.className = 'surface-card block cursor-pointer hover:shadow-lg transition-all';
+                        
+                        // ひらがナイキーワードを除外
+                        const filteredKeywords = pkg.keywords.filter(k => !isHiraganaOnly(k)).slice(0, 2);
+                        
+                        resultCard.innerHTML = `
+                            <div class="flex gap-3 p-4">
+                                <img src="${pkg.image}" alt="${pkg.title}" class="w-20 h-20 rounded-lg object-cover flex-shrink-0">
+                                <div class="flex-1 min-w-0">
+                                    <h5 class="font-bold text-sm text-gray-900 line-clamp-2">${pkg.title}</h5>
+                                    <p class="text-xs text-gray-600 mt-1 line-clamp-2">${pkg.desc}</p>
+                                    <div class="flex gap-1 mt-2 flex-wrap">
+                                        ${filteredKeywords.map(k => `<span class="text-xs bg-orange-100 text-orange-700 px-2 py-1 rounded">${k}</span>`).join('')}
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        searchResultsList.appendChild(resultCard);
+                    });
+
+                    searchResultsSection.classList.remove('hidden');
+
+                    // 検索履歴をローカルストレージに保存
+                    const searches = JSON.parse(localStorage.getItem('travelSearches') || '[]');
+                    searches.push({
+                        keyword: keyword,
+                        hobby: selectedHobby,
+                        timestamp: new Date().toLocaleString('ja-JP')
+                    });
+                    localStorage.setItem('travelSearches', JSON.stringify(searches));
+                });
+            }
+        });
+
+        // 初期化（DOMContentLoadedで早めに実行）
+        document.addEventListener('DOMContentLoaded', function() {
+            // JS実行前に隠していた表示を解除
+            const s1 = document.getElementById('step1');
+            if (s1) s1.classList.remove('js-hide');
+            // クイズ答えを動的に設定
+            document.querySelector('p.text-5xl.font-black.text-orange-700.text-animate').textContent = currentAnswer.title;
+            document.querySelector('.takayama-desc p').innerHTML = currentAnswer.description;
+            const img = document.getElementById('answerImage');
+            img.src = currentAnswer.image;
+            img.alt = currentAnswer.title + 'の風景';
+
+            // とすっぱ用は全身が見えるようにサイズとobject-fitを調整
+            const guideP = document.querySelector('.text-center.space-y-4 p');
+            if (currentQuiz === 'tosuppa') {
+                img.className = 'w-full h-80 object-contain';
+                img.style.cursor = 'pointer';
+                img.addEventListener('click', function() {
+                    window.open('https://tspoint.jr-central.co.jp/tosuppa/', '_blank', 'noopener');
+                });
+                // ガイドテキストをとすっぱ向けに変更
+                guideP.textContent = 'あなたにおすすめの旅を提案するっぱ！';
+            } else {
+                img.className = 'w-full h-64 object-cover';
+                // デフォルトのガイドテキストに戻す
+                guideP.innerHTML = 'あなたの趣味を選んで、<br>' +
+                    '<span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-amber-600 font-bold">' +
+                    'おすすめの旅を見つけよう！' +
+                    '</span>';
+            }
+
+            console.log('アプリ準備完了');
+        });
+    </script>
+</body>
+</html>
