@@ -525,38 +525,31 @@
 
                     <!-- メインコンテンツ -->
                     <div class="flex-1 flex flex-col justify-center space-y-4">
-                        <!-- ホビーボタン（ゴルフを先頭へ） -->
+                        <!-- ホビーボタン（スポーツを先頭へ） -->
                         <button class="hobby-button hobby-btn w-full py-6 px-6 rounded-xl font-bold text-lg shadow-md hover:shadow-lg transition-all text-left flex items-center justify-between" data-hobby="golf">
-                            <span class="text-2xl">🏌️‍♂️</span>
-                            <span class="flex-1 ml-4">ゴルフ・<br>コース巡り</span>
+                            <span class="text-2xl">🏟️</span>
+                            <span class="flex-1 ml-4">スポーツ・<br>スタジアム観戦</span>
                             <span class="text-2xl">→</span>
                         </button>
 
                         <!-- ホビーボタン1 -->
-                        <button class="hobby-button hobby-btn w-full py-6 px-6 rounded-xl font-bold text-lg shadow-md hover:shadow-lg transition-all text-left flex items-center justify-between" data-hobby="soccer">
-                            <span class="text-2xl">⚽️</span>
-                            <span class="flex-1 ml-4">サッカー観戦・<br>スタジアム巡り</span>
-                            <span class="text-2xl">→</span>
-                        </button>
-
-                        <!-- ホビーボタン2 -->
                         <button class="hobby-button hobby-btn w-full py-6 px-6 rounded-xl font-bold text-lg shadow-md hover:shadow-lg transition-all text-left flex items-center justify-between" data-hobby="anime">
                             <span class="text-2xl">🎬</span>
                             <span class="flex-1 ml-4">アニメ聖地巡礼・<br>物語の舞台探訪</span>
                             <span class="text-2xl">→</span>
                         </button>
 
-                        <!-- ホビーボタン3 -->
+                        <!-- ホビーボタン2 -->
                         <button class="hobby-button hobby-btn w-full py-6 px-6 rounded-xl font-bold text-lg shadow-md hover:shadow-lg transition-all text-left flex items-center justify-between" data-hobby="idol">
                             <span class="text-2xl">🎤</span>
                             <span class="flex-1 ml-4">アイドル推し活・<br>ライブ遠征を楽しむ旅</span>
                             <span class="text-2xl">→</span>
                         </button>
 
-                        <!-- ホビーボタン4（サイクリング） -->
-                        <button class="hobby-button hobby-btn w-full py-6 px-6 rounded-xl font-bold text-lg shadow-md hover:shadow-lg transition-all text-left flex items-center justify-between" data-hobby="cycling">
-                            <span class="text-2xl">🚴</span>
-                            <span class="flex-1 ml-4">サイクリング・<br>自然とグルメを楽しむ旅</span>
+                        <!-- ホビーボタン3（アウトドア） -->
+                        <button class="hobby-button hobby-btn w-full py-6 px-6 rounded-xl font-bold text-lg shadow-md hover:shadow-lg transition-all text-left flex items-center justify-between" data-hobby="outdoor">
+                            <span class="text-2xl">🏞️</span>
+                            <span class="flex-1 ml-4">アウトドア・<br>自然体験を楽しむ旅</span>
                             <span class="text-2xl">→</span>
                         </button>
                     </div>
@@ -709,14 +702,6 @@
         // パッケージデータ（フラット化：全パッケージをリスト化）
         const allPackages = [
             {
-                id: 'soccer',
-                title: '🧡 清水エスパルス 推し旅特別企画',
-                desc: '清水エスパルスとJR東海のコラボ企画をベースにした、スタジアム応援と新幹線旅をつなぐ特別な推し旅です。試合観戦の高揚感を、そのまま旅の体験につなげます。',
-                image: 'https://recommend.jr-central.co.jp/oshi-tabi/s-pulse/2026specialseason/img/kv_banner.jpg',
-                url: 'https://recommend.jr-central.co.jp/oshi-tabi/s-pulse/2026specialseason/',
-                keywords: ['サッカー', 'スタジアム', '応援', 'サッカー観戦', 'エスパルス', '清水エスパルス', 'しみずえすぱるす', 'S-Pulse', 'Jリーグ', 'J1']
-            },
-            {
                 id: 'anime',
                 title: '🎬 五等分の花嫁×推し旅（五等分の花嫁 3rd）',
                 desc: '「五等分の花嫁」コラボの推し旅。名古屋を舞台にしたスタンプラリーやボイスドラマ、限定グッズなど車内コンテンツが楽しめます。',
@@ -733,12 +718,12 @@
                 keywords: ['アイドル', '推し活', 'FRUITS ZIPPER', 'フルーツジッパー', 'ふるっぱー', 'フルッパー', 'FZ', 'FZPR', 'ライブ', 'グッズ']
             },
             {
-                id: 'cycling',
-                title: '🚴 浜名湖サイクリング（サイクリング）',
+                id: 'outdoor',
+                title: '🏞️ 浜名湖サイクリング（アウトドア）',
                 desc: '浜名湖サイクリングの紹介ページ。レンタサイクル情報やおすすめルート、クーポン情報などを掲載。ゆるめのチャレンジで自然とグルメを楽しめます。',
                 image: 'https://recommend.jr-central.co.jp/hamanako-cyc/assets/img/top/img-kv@2x.png',
                 url: 'https://recommend.jr-central.co.jp/hamanako-cyc/',
-                keywords: ['サイクリング', 'さいくりんぐ', '浜名湖', 'はまなこ', 'グルメ', '自然', 'レンタル', 'ロードバイク', 'シティバイク']
+                keywords: ['サイクリング', 'さいくりんぐ', '浜名湖', 'はまなこ', 'グルメ', '自然', 'レンタル', 'ロードバイク', 'シティバイク', 'アウトドア']
             },
             {
                 id: 'golf',
@@ -869,12 +854,20 @@
                 keywords: ['ダンガンロンパ', 'だんがんろんぱ', 'Danganronpa', 'ゲーム', 'グッズ', '推し活', 'イベント']
             },
             {
-                id: 'daiya-sai',
-                title: '⚾ 大矢祭2026 × JR東海',
-                desc: '野球イベント「大矢祭」とのコラボ推し旅。野球ファンと推し活の交差点。',
+                id: 'ryokushokai',
+                title: '🎵 緑黄色社会 × JR東海',
+                desc: '緑黄色社会とのコラボライブや関連コンテンツを楽しめるプラン。音楽ファン向けの特別な体験を提供します。',
                 image: 'https://recommend.jr-central.co.jp/oshi-tabi/daiyasai2026/img/photo01.jpg',
                 url: 'https://recommend.jr-central.co.jp/oshi-tabi/daiyasai2026/',
-                keywords: ['野球', 'やきゅう', 'イベント', 'スポーツ', '推し活', 'グッズ', '大矢祭']
+                keywords: ['音楽', '緑黄色社会', 'ライブ', 'ライブツアー', 'グッズ', '推し活']
+            },
+            {
+                id: 'buffaloes',
+                title: '⚾ オリックス・バファローズ × JR東海',
+                desc: 'オリックス・バファローズとのコラボ・スポーツ観戦プラン。球場観戦と新幹線を組み合わせた特別な旅。',
+                image: 'ph_kv.webp',
+                url: 'https://travel.jr-central.co.jp/plan/tokushu/sports/buffaloes/',
+                keywords: ['野球', 'オリックス', 'バファローズ', '観戦', 'スポーツ', 'グッズ']
             },
             {
                 id: 'mazzel',
@@ -952,7 +945,7 @@
                 id: 'marines2026',
                 title: '⚾ 千葉ロッテマリーンズ2026 × JR東海',
                 desc: '野球チーム・千葉ロッテマリーンズとのコラボ推し旅。応援を新幹線で更に特別に。',
-                image: 'https://recommend.jr-central.co.jp/oshi-tabi/marines2026/img/collabo/name-03.svg',
+                image: 'img_mv_sp.jpg',
                 url: 'https://recommend.jr-central.co.jp/oshi-tabi/marines2026/',
                 keywords: ['野球', 'やきゅう', 'マリーンズ', 'まりーんず', '千葉ロッテ', 'スポーツ', '応援', 'グッズ']
             },
@@ -1024,27 +1017,6 @@
         ];
 
         const packages = {
-            soccer: {
-                title: '🧡 清水エスパルス 推し旅特別企画',
-                desc: '清水エスパルスとJR東海のコラボ企画をベースにした、スタジアム応援と新幹線旅をつなぐ特別な推し旅です。試合観戦の高揚感を、そのまま旅の体験につなげます。',
-                image: 'https://recommend.jr-central.co.jp/oshi-tabi/s-pulse/2026specialseason/img/kv_banner.jpg',
-                campaign: '清水エスパルス✕JR東海 応援宣言！第2弾のページへご案内します。',
-                url: 'https://recommend.jr-central.co.jp/oshi-tabi/s-pulse/2026specialseason/',
-                related: [
-                    {
-                        title: 'Jリーグ招待',
-                        desc: '国立競技場でJリーグの試合を観戦しよう！EXサービス会員向けの招待企画。',
-                        image: 'https://recommend.jr-central.co.jp/oshi-tabi/jleague/img/img_mv.jpg',
-                        url: 'https://recommend.jr-central.co.jp/oshi-tabi/jleague/'
-                    },
-                    {
-                        title: '高校サッカー準決勝',
-                        desc: '特別席観戦＆北澤豪氏と裏側見学。国立競技場の裏側も楽しめる企画。',
-                        image: 'https://recommend.jr-central.co.jp/oshi-tabi/jleague/img/img_detail01.jpg',
-                        url: 'https://recommend.jr-central.co.jp/oshi-tabi/contents038.html'
-                    }
-                ]
-            },
             anime: {
                 title: '🎬 五等分の花嫁×推し旅（五等分の花嫁 3rd）',
                 desc: '「五等分の花嫁」コラボの推し旅。名古屋を舞台にしたスタンプラリーやボイスドラマ、限定グッズなど車内コンテンツが楽しめます。',
@@ -1129,8 +1101,8 @@
                     }
                 ]
             },
-            cycling: {
-                title: '🚴 浜名湖サイクリング（サイクリング）',
+            outdoor: {
+                title: '🏞️ 浜名湖サイクリング（アウトドア）',
                 desc: '浜名湖サイクリングの紹介ページ。レンタサイクル情報やおすすめルート、クーポン情報などを掲載。ゆるめのチャレンジで自然とグルメを楽しめます。',
                 image: 'https://recommend.jr-central.co.jp/hamanako-cyc/assets/img/top/img-kv@2x.png',
                 campaign: '浜名湖サイクリング 特設ページへ',
